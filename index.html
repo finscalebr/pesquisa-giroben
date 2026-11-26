@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#343933">
+<title>Levantamento GIRO · Finscale</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--musgo:#343933;--musgo2:#2a2e29;--lima:#D5DE45;--oliva:#6E6F57;--fundo:#EFEAE2;--eu:#E7F5D0;--bot:#fff;--ink:#111B21;--cinza:#667781;--linha:#D1D7DB}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;font-family:'Libre Franklin',-apple-system,system-ui,sans-serif;color:var(--ink);background:#d9dbd5}
+.app{max-width:560px;height:100dvh;margin:0 auto;display:flex;flex-direction:column;background:var(--fundo);position:relative;box-shadow:0 0 30px rgba(0,0,0,.08)}
+header{background:var(--musgo);color:#fff;display:flex;align-items:center;gap:12px;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top));flex:0 0 auto}
+.av{width:40px;height:40px;border-radius:50%;background:var(--lima);display:flex;align-items:center;justify-content:center;flex:0 0 40px}
+.av svg{width:22px;height:22px}
+.hd b{display:block;font-size:16px;font-weight:600}
+.hd span{font-size:12.5px;opacity:.8}
+.prog{margin-left:auto;font-size:11.5px;background:rgba(255,255,255,.12);padding:4px 9px;border-radius:20px;white-space:nowrap}
+#chat{flex:1 1 auto;overflow-y:auto;padding:14px 12px 8px;background-color:var(--fundo);background-image:radial-gradient(rgba(52,57,51,.05) 1px,transparent 1px);background-size:18px 18px;scroll-behavior:smooth}
+.day{text-align:center;margin:4px 0 12px}
+.day span{background:#fff;color:var(--cinza);font-size:12px;padding:5px 12px;border-radius:8px;box-shadow:0 1px .5px rgba(0,0,0,.13)}
+.m{display:flex;margin:3px 0}
+.m.eu{justify-content:flex-end}
+.b{max-width:84%;padding:7px 9px 6px 10px;border-radius:9px;font-size:15.5px;line-height:1.4;box-shadow:0 1px .5px rgba(0,0,0,.13);position:relative;word-wrap:break-word;white-space:pre-wrap;animation:in .18s ease-out}
+.bot .b{background:var(--bot);border-top-left-radius:2px}
+.eu .b{background:var(--eu);border-top-right-radius:2px}
+.m.cont .b{border-radius:9px}
+.b small{display:block;text-align:right;font-size:11px;color:var(--cinza);margin-top:2px;margin-left:24px}
+.eu .b small:after{content:" ✓✓";color:#53bdeb;letter-spacing:-3px}
+.b strong{font-weight:600}
+.tip{display:inline-flex;gap:4px;padding:12px 14px}
+.tip i{width:7px;height:7px;border-radius:50%;background:#9aa3a8;animation:t 1.2s infinite}
+.tip i:nth-child(2){animation-delay:.15s}.tip i:nth-child(3){animation-delay:.3s}
+@keyframes t{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+@keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.opts{flex:0 0 auto;padding:8px 10px 4px;display:flex;flex-wrap:wrap;gap:7px;justify-content:flex-end;max-height:38vh;overflow-y:auto}
+.opts:empty{display:none}
+.chip{font:inherit;font-size:14.5px;border:1.5px solid var(--musgo);background:#fff;color:var(--musgo);border-radius:18px;padding:8px 13px;cursor:pointer;text-align:left;line-height:1.25;transition:background .12s}
+.chip small{display:block;font-size:12px;color:var(--cinza);font-weight:400}
+.chip.on{background:var(--musgo);color:#fff}.chip.on small{color:#dfe3d8}
+.chip.sec{border-color:#b9bcb2;color:var(--oliva);font-size:13.5px}
+.chip.ok{background:var(--lima);border-color:var(--lima);color:var(--musgo);font-weight:600}
+.chip:disabled{opacity:.4}
+.bar{flex:0 0 auto;display:flex;gap:8px;align-items:flex-end;padding:8px 10px;padding-bottom:max(8px,env(safe-area-inset-bottom));background:#F0F2F5}
+.bar textarea{flex:1;font:inherit;font-size:16px;border:0;border-radius:22px;padding:11px 16px;resize:none;max-height:120px;line-height:1.35;background:#fff;outline:none}
+.bar textarea:disabled{background:#e9ebee}
+.send{width:46px;height:46px;border-radius:50%;border:0;background:var(--musgo);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:0 0 46px}
+.send:disabled{opacity:.35}
+.send svg{width:20px;height:20px}
+.undo{font-size:12.5px;color:var(--oliva);text-align:center;padding:2px 0 0;background:#F0F2F5}
+.undo a{color:var(--oliva);cursor:pointer;text-decoration:underline}
+.draft{background:#7a1f1f;color:#fff;text-align:center;font-size:12px;padding:4px}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="draft" id="draft" hidden>Versão de teste: as respostas não são gravadas.</div>
+<header>
+  <div class="av"><svg viewBox="0 0 24 24" fill="none" stroke="#343933" stroke-width="2"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg></div>
+  <div class="hd"><b>Finscale · Sprint GIRO</b><span id="st">online</span></div>
+  <div class="prog" id="prog" hidden></div>
+</header>
+<div id="chat"><div class="day"><span>Levantamento do projeto</span></div></div>
+<div class="opts" id="opts"></div>
+<div class="undo" id="undo" hidden><a id="undoA">voltar à pergunta anterior</a></div>
+<div class="bar">
+  <textarea id="txt" rows="1" placeholder="Escreva aqui" disabled></textarea>
+  <button class="send" id="send" disabled aria-label="Enviar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z"/></svg></button>
+</div>
+</div>
+<script>
+/* ===================== roteiro ===================== */
+const NS=["Não sei","Prefiro falar numa conversa"];
+const MUNIS=["Simões Filho","Castro Alves","Gandu","Ituberá","Dário Meira"];
+const papel=(...l)=>a=>l.includes(a.papel);
+const G=papel('giroben'),RH=papel('rh'),OP=papel('operacoes'),TI=papel('tecnologia'),DIR=papel('diretoria');
+const MAIS=(id,f)=>a=>f(a)&&a[id]==='Bora, mais 4 rápidas';
+const midServ={'Até 2 mil':1500,'2 a 5 mil':3500,'5 a 10 mil':7500,'10 a 20 mil':15000,'Acima de 20 mil':25000};
+const midTick={'Até R$ 300':250,'R$ 301 a 600':450,'R$ 601 a 1.000':800,'Acima de R$ 1.000':1200};
+const brl=n=>n>=1e6?('R$ '+(n/1e6).toFixed(1).replace('.',',')+' milhões'):('R$ '+Math.round(n/1000)+' mil');
+const gate=(id,show,txt)=>({id,t:'single',show,say:[txt||'Fechou o principal, muito obrigado! 🙏','Tem mais 3 minutinhos? São só 4 perguntas que ajudam muito a não errar nas contas.'],o:['Bora, mais 4 rápidas','Agora não'],ack:v=>/Bora/.test(v)?['Valeu! Vamos lá.']:['Sem problema, o que você já respondeu está salvo.']});
+const primeiro=n=>(n||'').trim().split(/\s+/)[0];
+
+const Q=[
+{id:'nome',t:'short',say:a=>['Oi! Aqui é a equipe da Finscale 👋','No lugar das entrevistas, a gente vai conversar por aqui mesmo. São perguntas rápidas, só da sua área, e você responde no seu tempo.','Se não souber alguma, é só tocar em "Não sei". Tudo o que você responder fica salvo na hora, mesmo se parar no meio.','Pra começar: como posso te chamar?'],
+ ack:(v)=>[`Prazer, ${primeiro(v)}!`]},
+{id:'papel',t:'single',say:a=>['Qual destas frentes é a sua?'],o:[
+ ['giroben','Giroben','convênios, rede, antecipação'],['rh','Pessoas e benefícios','folha, adiantamento, Alelo'],['operacoes','Combustível e Frota Leve','diesel, fornecedores, órgãos públicos'],['tecnologia','Tecnologia e dados','sistemas, processadora, app'],['diretoria','Diretoria do grupo','prioridades e decisões']],
+ ack:v=>({giroben:['Ótimo. O Giroben é o coração do projeto, então suas respostas pesam bastante.','São umas 17 perguntas rápidas, cerca de 7 minutos. Vamos lá.'],rh:['Perfeito. A folha da Atlântico é uma das bases que mais podem render no projeto.','São umas 10 perguntas rápidas, cerca de 4 minutos.'],operacoes:['Boa. Combustível e Frota Leve são fluxos grandes, então vale entender bem.','São umas 10 perguntas rápidas, cerca de 4 minutos.'],tecnologia:['Ótimo. Tecnologia decide o que dá para fazer rápido.','São umas 7 perguntas rápidas, cerca de 3 minutos.'],diretoria:['Obrigado por separar esse tempo.','São 6 perguntas, mais estratégicas. Uns 4 minutos.']}[v])},
+
+/* GIROBEN */
+{id:'g_modelo',t:'single',show:G,say:['Começando pelos convênios.','Que modalidade as prefeituras estão discutindo com vocês?'],o:['Convênio','Credenciamento','Chamamento público','Licitação','Termo de cooperação','Ainda não está definido'].concat(NS)},
+{id:'g_trava',t:'multi',max:2,show:G,say:['E o que mais tem travado a assinatura nas procuradorias? Pode marcar até 2.'],o:['A modalidade de contratação','O desconto em folha','Quem fica com a taxa','O prazo de repasse','Documentos da GIRO','Calendário ou política','Outro'].concat(NS),ack:v=>[/desconto/i.test(v)?'Faz sentido. A consignação costuma ser o ponto mais sensível para a procuradoria.':'Entendi, anotado.']},
+{id:'g_prev',t:'single',show:G,say:['Quando vocês esperam assinar o primeiro convênio?'],o:['Ainda em 2026','1º trimestre de 2027','2º trimestre de 2027','Depois disso'].concat(NS)},
+{id:'g_primeiro',t:'single',show:G,say:['E qual município deve sair primeiro?'],o:MUNIS.concat(['Ainda não sei']),ack:v=>MUNIS.includes(v)?[`${v}, anotado. Vamos usar como cidade-piloto nas contas.`]:['Tudo bem.']},
+{id:'g_serv',t:'single',show:G,say:['Somando os 5 municípios, quantos servidores vocês estimam atender?'],o:['Até 2 mil','2 a 5 mil','5 a 10 mil','10 a 20 mil','Acima de 20 mil'].concat(NS)},
+{id:'g_ticket',t:'single',show:G,say:['Quanto um servidor gastaria por mês no cartão, em média?'],o:['Até R$ 300','R$ 301 a 600','R$ 601 a 1.000','Acima de R$ 1.000'].concat(NS),ack:(v)=>{const sv=midServ[A.g_serv],tk=midTick[v];return sv&&tk?[`Com isso, o cartão movimentaria algo como ${brl(sv*tk)} por mês nos 5 municípios. 👀`,'É uma estimativa nossa, só para dar a dimensão.']:['Anotado. Com servidores e ticket a gente estima o volume.']}},
+{id:'g_uso',t:'multi',show:G,say:['O cartão serve para quê? Marque tudo que vale.'],o:['Compras com desconto em folha','Alimentação ou refeição','Adiantamento de salário','Outro'].concat(NS)},
+{id:'g_estab',t:'single',show:G,say:['Quantos estabelecimentos vocês querem credenciar no primeiro ano?'],o:['Até 100','101 a 300','301 a 1.000','Acima de 1.000'].concat(NS)},
+{id:'g_taxa',t:'single',show:G,say:['Quanto pretendem cobrar do comércio por venda?'],o:['Até 2%','2% a 4%','4% a 6%','Acima de 6%','Ainda não definido'].concat(NS)},
+{id:'g_repasse',t:'single',show:G,say:['Sem antecipar, em quantos dias o comércio receberia depois da compra?'],o:['Até 30 dias','31 a 45 dias','46 a 60 dias','Acima de 60 dias'].concat(NS),ack:v=>/45|60/.test(v)?['É um prazo longo para o comércio. Aí mora a oportunidade da antecipação.']:['Anotado.']},
+{id:'g_pref_dias',t:'single',show:G,say:['E a prefeitura, em quantos dias repassa à GIRO o que foi descontado do servidor?'],o:['No mesmo mês da folha','Até 15 dias depois','16 a 30 dias depois','Mais de 30 dias'].concat(NS),ack:()=>['Esse intervalo é o que define quanto dinheiro a antecipação precisa ter parado. Anotado.']},
+{id:'g_quem_paga',t:'multi',show:G,say:['Quem paga a GIRO no modelo? Pode marcar mais de um.'],o:['O comércio (taxa por venda)','O servidor (tarifa ou juros)','A prefeitura','Ainda não definido'].concat(NS)},
+{id:'g_antec',t:'single',show:G,say:['Vocês querem oferecer antecipação ao comércio?'],o:['Sim, desde o início','Sim, mais adiante','Não','Ainda não decidimos']},
+{id:'g_funding',t:'multi',show:a=>G(a)&&/Sim/.test(a.g_antec||''),say:['E com que dinheiro a antecipação seria feita? Pode marcar mais de uma.'],o:['Capital próprio do grupo','Recursos repassados pelas prefeituras','Parceiro financeiro (banco, fundo ou fintech)','Investidor','Ainda não definido'],ack:v=>/prefeituras/.test(v)?['Esse ponto a gente vai olhar com cuidado regulatório. Te explicamos na conversa.']:['Entendi.']},
+{id:'g_privado',t:'single',show:G,say:['O cartão também poderia atender funcionários de empresas privadas, como os da Atlântico?'],o:['Sim, é o plano','Faz sentido avaliar','Não é o foco'].concat(NS),ack:v=>/Sim|avaliar/.test(v)?['Boa, isso abre volume antes mesmo da primeira prefeitura assinar.']:['Ok.']},
+{id:'g_meta',t:'text',show:G,say:['Última do Giroben: quais são as metas para os primeiros 12 meses?','Servidores, comércios, municípios, volume. Pode escrever do seu jeito, aproximado.']},
+gate('g_mais',G),
+{id:'g_margem',t:'single',show:MAIS('g_mais',G),say:['Qual margem da folha o cartão vai usar?'],o:['Margem consignável de cartão','Margem própria definida no convênio','Não usa margem','Ainda não definido'].concat(NS)},
+{id:'g_concorre',t:'single',show:MAIS('g_mais',G),say:['Nessas prefeituras já existe outro cartão ou consignado para servidor?'],o:['Sim, em quase todas','Em algumas','Não','Não sei']},
+{id:'g_risco',t:'multi',show:MAIS('g_mais',G),say:['O que acontece se o servidor for exonerado ou a prefeitura atrasar? Marque o que já está previsto.'],o:['O convênio prevê garantia ou retenção','A GIRO assume o risco','O comércio assume o risco','Ainda não está previsto'].concat(NS)},
+{id:'g_parceiro',t:'text',show:MAIS('g_mais',G),say:['Por último: vocês já conversaram com algum banco, fintech ou BaaS para o Giroben? Com quem e em que pé está?','Se não, é só escrever "ainda não".']},
+
+/* RH */
+{id:'h_adiant',t:'single',show:RH,say:['Sobre o adiantamento de 40%: como funciona hoje?'],o:['Data fixa, automático para todos','Data fixa, só quem pede','A qualquer momento, sob pedido','Outro']},
+{id:'h_adesao',t:'single',show:RH,say:['Que parte dos funcionários recebe o adiantamento?'],o:['Quase todos','Mais da metade','Menos da metade'].concat(NS)},
+{id:'h_pedem',t:'single',show:RH,say:['Fora isso, os funcionários pedem vale ou empréstimo à empresa?'],o:['Nunca','Às vezes','Com frequência'].concat(NS),ack:v=>/frequ/.test(v)?['Isso mostra demanda real por crédito na folha. Anotado.']:['Entendi.']},
+{id:'h_alelo_tipo',t:'single',show:RH,say:['Agora sobre a Alelo. O benefício é alimentação, refeição ou os dois?'],o:['Alimentação','Refeição','Os dois'].concat(NS)},
+{id:'h_pat',t:'single',show:RH,say:['A Atlântico está inscrita no PAT?'],o:['Sim','Não'].concat(NS)},
+{id:'h_alelo_fim',t:'single',show:RH,say:['Quando o contrato com a Alelo vence ou pode ser revisto?'],o:['Nos próximos 6 meses','Em 6 a 12 meses','Em mais de 12 meses','Pode sair a qualquer momento'].concat(NS)},
+{id:'h_trocar',t:'single',show:RH,say:['Se uma empresa do grupo oferecesse o mesmo benefício com condição igual ou melhor, a Atlântico migraria?'],o:['Sim','Talvez, depende das condições','Não'].concat(NS)},
+{id:'h_banco',t:'short',show:RH,say:['Qual banco paga a folha da Atlântico hoje?'],ack:()=>['Valeu. Isso pesa muito no desenho de conta e adiantamento para os funcionários.']},
+{id:'h_alelo_cond',t:'text',show:RH,say:['Por último: o que o contrato com a Alelo prevê de taxa, prazo e saída?','Se preferir, pode mandar o contrato por e-mail e escrever só "mando por e-mail".']},
+gate('h_mais',RH),
+{id:'h_banco_tempo',t:'single',show:MAIS('h_mais',RH),say:['Existe contrato com esse banco pela folha? Até quando?'],o:['Sim, vence em menos de 1 ano','Sim, mais de 1 ano','Não tem contrato'].concat(NS)},
+{id:'h_rotat',t:'single',show:MAIS('h_mais',RH),say:['Como é a rotatividade dos funcionários?'],o:['Baixa','Média','Alta'].concat(NS)},
+{id:'h_consig',t:'single',show:MAIS('h_mais',RH),say:['A Atlântico teria interesse em oferecer crédito consignado próprio, com parceiro, aos funcionários?'],o:['Sim','Talvez','Não'].concat(NS)},
+{id:'h_sal_medio',t:'single',show:MAIS('h_mais',RH),say:['E o salário médio, mais ou menos?'],o:['Até R$ 2.500','R$ 2.501 a 4.000','R$ 4.001 a 6.000','Acima de R$ 6.000'].concat(NS)},
+
+/* OPERAÇÕES */
+{id:'o_alelo_comb',t:'single',show:OP,say:['Começando pelo combustível nos postos. O cartão Alelo atende quantos veículos ou motoristas?'],o:['Até 100','101 a 300','301 a 1.000','Acima de 1.000'].concat(NS)},
+{id:'o_postos',t:'single',show:OP,say:['Os abastecimentos se concentram em poucos postos?'],o:['Poucos, quase sempre os mesmos','Uma rede regular','Muito espalhados'].concat(NS)},
+{id:'o_diesel_prazo',t:'single',show:OP,say:['O prazo de 30 dias do diesel das garagens atende vocês?'],o:['Sim','Gostaríamos de mais prazo','Pagaríamos antes com desconto'].concat(NS)},
+{id:'o_frota_prazo',t:'single',show:OP,say:['Agora a Frota Leve. Em quantos dias os órgãos públicos costumam pagar?'],o:['Até 30 dias','31 a 60 dias','61 a 90 dias','Acima de 90 dias'].concat(NS)},
+{id:'o_frota_atraso',t:'single',show:OP,say:['E eles atrasam?'],o:['Nunca','Raramente','Às vezes','Com frequência'].concat(NS)},
+{id:'o_frota_ant',t:'single',show:OP,say:['A Atlântico já antecipou recebíveis de contrato público?'],o:['Sim, com frequência','Já fez','Nunca'].concat(NS)},
+{id:'o_cessao',t:'single',show:OP,say:['Os contratos públicos permitem ceder os recebíveis?'],o:['Sim, a maioria','Alguns','Não'].concat(NS),ack:v=>/Sim|Alguns/.test(v)?['Ótimo, isso viabiliza antecipar esses recebíveis com parceiro.']:['Anotado.']},
+{id:'o_forn_ant',t:'single',show:OP,say:['Os fornecedores da Frota Leve pedem para receber antes?'],o:['Não','Às vezes','Com frequência'].concat(NS)},
+{id:'o_mudar',t:'text',show:OP,say:['Para fechar: o que mais pesa no caixa da operação hoje?']},
+gate('o_mais',OP),
+{id:'o_receber',t:'single',show:MAIS('o_mais',OP),say:['Quanto a Frota Leve tem a receber dos órgãos públicos hoje, somando tudo?'],o:['Até R$ 1 milhão','R$ 1 a 5 milhões','R$ 5 a 15 milhões','Acima de R$ 15 milhões'].concat(NS)},
+{id:'o_frota_banco',t:'single',show:MAIS('o_mais',OP),say:['Esses recebimentos caem em qual banco?'],o:['Banco do Brasil','Caixa','Outro banco'].concat(NS)},
+{id:'o_veiculos',t:'single',show:MAIS('o_mais',OP),say:['A compra de veículos é financiada?'],o:['Sim, com banco','Sim, com a montadora','À vista','Leasing'].concat(NS)},
+{id:'o_diesel_mes',t:'single',show:MAIS('o_mais',OP),say:['O diesel das garagens é pago por boleto, transferência ou outro jeito?'],o:['Boleto','Transferência ou Pix','Cartão de frota','Outro'].concat(NS)},
+
+/* TECNOLOGIA */
+{id:'t_bin',t:'single',show:TI,say:['O BIN 6690 8000 é de quem?'],o:['Da GIRO','De um parceiro emissor','Da processadora'].concat(NS)},
+{id:'t_algorix',t:'multi',show:TI,say:['O que a Algorix já entrega hoje, em produção? Marque tudo.'],o:['Processamento das transações','App do servidor','Portal do comércio','Portal da prefeitura ou RH','Conciliação e repasse','Antecipação ao comércio','Nada em produção ainda'].concat(NS)},
+{id:'t_teste',t:'single',show:TI,say:['Já rodou alguma transação real no arranjo, mesmo de teste?'],o:['Sim, em produção','Só em homologação','Ainda não'].concat(NS)},
+{id:'t_base',t:'single',show:TI,say:['Como os dados dos servidores chegariam das prefeituras?'],o:['Arquivo da folha, todo mês','Integração com o sistema da prefeitura','Cadastro manual','Ainda não definido'].concat(NS)},
+{id:'t_contas',t:'single',show:TI,say:['Hoje o dinheiro do arranjo transita em conta de quem?'],o:['Conta da GIRO em banco','Instituição de pagamento parceira','Conta da processadora','Ainda não transita'].concat(NS),ack:()=>['Esse é um dos pontos que mais importam para a escolha do parceiro. Obrigado.']},
+{id:'t_gap',t:'text',show:TI,say:['O que falta, em tecnologia, para a primeira prefeitura operar?']},
+gate('t_mais',TI),
+{id:'t_inst',t:'single',show:MAIS('t_mais',TI),say:['Já existe instituição autorizada (banco ou instituição de pagamento) por trás do arranjo?'],o:['Sim, já contratada','Em negociação','Ainda não'].concat(NS)},
+{id:'t_qual',t:'short',show:a=>MAIS('t_mais',TI)(a)&&/Sim|negocia/.test(a.t_inst||''),say:['Qual?']},
+{id:'t_dados',t:'multi',show:MAIS('t_mais',TI),say:['Quais dados vocês já têm hoje? Marque tudo.'],o:['Base de servidores','Base de comércios','Histórico de transações','Base de funcionários do grupo','Nenhuma ainda']},
+{id:'t_prazo',t:'single',show:MAIS('t_mais',TI),say:['Quanto tempo levaria para colocar um novo produto no app, como antecipação ao comércio?'],o:['Até 1 mês','1 a 3 meses','Mais de 3 meses'].concat(NS)},
+
+/* DIRETORIA */
+{id:'d_prio',t:'multi',max:2,show:DIR,say:['Quais são as duas prioridades do grupo para os próximos 12 meses?'],o:['Colocar o Giroben em operação','Levar o cartão a empresas privadas','Antecipação ao comércio','Serviços financeiros para os funcionários','Antecipação de recebíveis públicos','Captar recursos para o grupo','Outra']},
+{id:'d_capital',t:'single',show:DIR,say:['Quanto de capital próprio o grupo está disposto a colocar no Giroben no primeiro ano?'],o:['Até R$ 500 mil','R$ 500 mil a 2 milhões','R$ 2 a 5 milhões','Acima de R$ 5 milhões','Nenhum: só com parceiro'].concat(NS),ack:()=>['Obrigado pela abertura. Isso define o desenho do funding.']},
+{id:'d_fluxo',t:'multi',show:DIR,say:['Como o dinheiro passa entre as empresas do grupo hoje? Marque o que acontece.'],o:['Uma empresa empresta para outra','Pagamentos entre empresas por serviços','Caixa centralizado num só lugar','Cada empresa é independente'].concat(NS),ack:()=>['Isso ajuda a desenhar o mapa do dinheiro do grupo inteiro.']},
+{id:'d_publico',t:'single',show:DIR,say:['Quanto do faturamento do grupo vem de órgãos públicos, somando as empresas?'],o:['Menos de 25%','25% a 50%','50% a 75%','Mais de 75%'].concat(NS)},
+{id:'d_decide',t:'text',show:DIR,say:['Quem decide pelo grupo sobre o Giroben e sobre os próximos passos com a Finscale?','Nome e papel.']},
+{id:'d_sucesso',t:'text',show:DIR,say:['O que precisa estar pronto na entrega da Finscale para o projeto ter valido a pena para vocês?']},
+
+/* FINAL */
+{id:'final',t:'text',opt:true,show:a=>!!a.papel,say:a=>['Quase lá! 🙌',`Tem mais alguma coisa que a gente não perguntou e deveria saber, ${primeiro(a.nome)}?`,'Se não tiver, toque em "Nada a acrescentar".']},
+];
+const ACKS=['Anotado.','Perfeito.','Entendi.','Ótimo, obrigado.','Certo.','Boa.'];
+
+/* ===================== motor ===================== */
+const GS=window.google&&google.script&&google.script.run;
+const ENDPOINT='https://script.google.com/macros/s/AKfycbwjsNBMgJHqnxt72UreBJeLhLTzux130dypnIicxoZtnQAg9ES_WV2NuF_ikjTfXDcHRg/exec';
+const TESTE=!GS&&(!ENDPOINT||/[?&]teste/.test(location.search));
+if(TESTE) document.getElementById('draft').hidden=false;
+const chat=document.getElementById('chat'),opts=document.getElementById('opts'),txt=document.getElementById('txt'),send=document.getElementById('send'),prog=document.getElementById('prog'),st=document.getElementById('st'),undo=document.getElementById('undo');
+let A={},hist=[],cur=-1,busy=false;
+const KEY='giro_chat_v1';
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s&&s.A&&!s.fim){A=s.A;hist=s.hist||[];}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({A,hist}))}catch(e){}};
+const vis=q=>!q.show||q.show(A);
+const nextIdx=f=>{for(let k=f+1;k<Q.length;k++) if(vis(Q[k])) return k; return -1};
+const total=()=>Q.filter(vis).length;
+const hora=()=>{const d=new Date();return d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0')};
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function bolha(quem,texto){const m=document.createElement('div');m.className='m '+quem;m.innerHTML=`<div class="b">${esc(texto)}<small>${hora()}</small></div>`;chat.appendChild(m);chat.scrollTop=chat.scrollHeight;}
+async function digita(linhas){
+  busy=true; st.textContent='digitando…';
+  for(const l of linhas){
+    const t=document.createElement('div');t.className='m bot';t.innerHTML='<div class="b tip"><i></i><i></i><i></i></div>';chat.appendChild(t);chat.scrollTop=chat.scrollHeight;
+    await sleep(Math.min(1300,350+l.length*12));
+    t.remove(); bolha('bot',l); await sleep(120);
+  }
+  st.textContent='online'; busy=false;
+}
+function pacote(status){const out={origem:A.origem||'direto',teste:TESTE};Q.forEach(q=>{if(vis(q)&&A[q.id]!==undefined)out[q.id]=Array.isArray(A[q.id])?A[q.id].join(' | '):A[q.id];});return JSON.stringify({sid:A.sid,status,passo:hist.length,respostas:out});}
+function grava(status){
+  if(GS) return new Promise(res=>google.script.run.withSuccessHandler(()=>res(true)).withFailureHandler(()=>res(false)).salvar(pacote(status)));
+  if(TESTE) return Promise.resolve(true);
+  return fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:pacote(status),keepalive:true}).then(()=>true).catch(()=>false);
+}
+function sid(){const b=new Uint8Array(6);crypto.getRandomValues(b);return Array.from(b,x=>x.toString(16).padStart(2,'0')).join('')}
+function setProg(){ if(!A.papel){prog.hidden=true;return} prog.hidden=false; prog.textContent=`${Math.min(hist.length,total())} de ${total()}`; }
+
+function rola(){requestAnimationFrame(()=>{chat.scrollTop=chat.scrollHeight})}
+function input(on,ph){ rola(); txt.disabled=!on; send.disabled=!on; txt.placeholder=ph||'Escreva aqui'; if(on) setTimeout(()=>txt.focus(),50); }
+async function pergunta(k){
+  cur=k; opts.innerHTML=''; input(false); undo.hidden=!hist.length; setProg();
+  if(k<0) return fim();
+  const q=Q[k]; const say=typeof q.say==='function'?q.say(A):q.say;
+  await digita(say);
+  if(q.t==='single'){
+    q.o.forEach(o=>{const [v,l,s]=Array.isArray(o)?o:[o,o];const c=document.createElement('button');c.className='chip'+(NS.includes(v)?' sec':'');c.innerHTML=esc(l)+(s?`<small>${esc(s)}</small>`:'');c.onclick=()=>responde(v,l);opts.appendChild(c);});
+    input(true,'Ou escreva sua resposta');
+  } else if(q.t==='multi'){
+    const sel=new Set();
+    const ok=document.createElement('button');ok.className='chip ok';ok.textContent='Pronto ✓';ok.disabled=true;
+    q.o.forEach(o=>{const v=Array.isArray(o)?o[0]:o;const c=document.createElement('button');c.className='chip'+(NS.includes(v)?' sec':'');c.textContent=v;
+      c.onclick=()=>{const excl=NS.includes(v)||/^Nada|^Nenhum/.test(v);
+        if(sel.has(v)){sel.delete(v);c.classList.remove('on');}
+        else{ if(excl){sel.clear();opts.querySelectorAll('.chip.on').forEach(x=>x.classList.remove('on'));}
+          else{[...sel].forEach(x=>{if(NS.includes(x)||/^Nada|^Nenhum/.test(x)){sel.delete(x);opts.querySelectorAll('.chip.on').forEach(y=>{if(y.textContent===x)y.classList.remove('on')})}});
+            if(q.max&&sel.size>=q.max){const f=[...sel][0];sel.delete(f);opts.querySelectorAll('.chip.on').forEach(y=>{if(y.textContent===f)y.classList.remove('on')});}}
+          sel.add(v);c.classList.add('on');}
+        ok.disabled=!sel.size;};
+      opts.appendChild(c);});
+    ok.onclick=()=>responde([...sel],[...sel].join(', '));opts.appendChild(ok);
+    input(false);
+  } else {
+    if(q.opt||q.t==='text'){const c=document.createElement('button');c.className='chip sec';c.textContent=q.id==='final'?'Nada a acrescentar':'Prefiro pular';c.onclick=()=>responde('', c.textContent);opts.appendChild(c);}
+    input(true, q.t==='short'?'Seu nome':'Escreva aqui');
+  }
+}
+async function responde(v,label){
+  if(busy) return; const q=Q[cur]; if(!q) return;
+  opts.innerHTML=''; input(false);
+  bolha('eu',label||String(v));
+  A[q.id]=v; hist.push(cur); save();
+  if(!A.sid){A.sid=sid(); A.origem=(new URLSearchParams(location.search).get('o')||'link');}
+  grava('em andamento');
+  let ack=q.ack?q.ack(Array.isArray(v)?v.join(' | '):v):null;
+  if(!ack && Math.random()<.45 && q.t!=='short') ack=[ACKS[hist.length%ACKS.length]];
+  if(ack&&ack.length) await digita(ack);
+  pergunta(nextIdx(cur));
+}
+async function enviaTexto(){
+  const v=txt.value.trim(); if(!v||busy) return; txt.value=''; txt.style.height='';
+  const q=Q[cur]; if(!q) return;
+  responde(v,v);
+}
+send.onclick=enviaTexto;
+txt.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();enviaTexto();}});
+txt.addEventListener('input',()=>{txt.style.height='auto';txt.style.height=Math.min(120,txt.scrollHeight)+'px';});
+document.getElementById('undoA').onclick=async()=>{
+  if(busy||!hist.length) return; const k=hist.pop(); delete A[Q[k].id]; save();
+  bolha('bot','Sem problema, vamos refazer essa.'); pergunta(k);
+};
+async function fim(){
+  undo.hidden=true; prog.hidden=true;
+  await digita([`Pronto, ${primeiro(A.nome)}! Recebemos tudo. 🎉`]);
+  let ok=false; for(let t=0;t<3&&!ok;t++){ ok=await grava('completo'); if(!ok) await sleep(1500); }
+  if(ok){ try{localStorage.setItem(KEY,JSON.stringify({fim:true}))}catch(e){}
+    await digita(['Suas respostas já entram no diagnóstico do projeto.','Se precisarmos aprofundar algum ponto, a gente te procura. Obrigado pelo seu tempo!']);
+  } else {
+    await digita(['Ops, sua conexão oscilou e não consegui confirmar o envio final.','Suas respostas até aqui já estão salvas. Toque abaixo para tentar de novo.']);
+    const c=document.createElement('button');c.className='chip ok';c.textContent='Tentar de novo';c.onclick=()=>{opts.innerHTML='';fim()};opts.appendChild(c);
+  }
+}
+/* retomada: se a pessoa voltou ao link, continua de onde parou */
+(async()=>{
+  if(hist.length&&A.nome){
+    await digita([`Oi de novo, ${primeiro(A.nome)}! Vamos continuar de onde você parou.`]);
+    pergunta(nextIdx(hist[hist.length-1]));
+  } else { A={}; hist=[]; pergunta(nextIdx(-1)); }
+})();
+</script>
+</body>
+</html>
