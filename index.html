@@ -202,8 +202,13 @@ function pacote(status){const out={origem:A.origem||'direto',teste:TESTE};Q.forE
 function grava(status){
   if(GS) return new Promise(res=>google.script.run.withSuccessHandler(()=>res(true)).withFailureHandler(()=>res(false)).salvar(pacote(status)));
   if(TESTE) return Promise.resolve(true);
-  return fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:pacote(status),keepalive:true}).then(()=>true).catch(()=>false);
+  const corpo=pacote(status);
+  const tenta=n=>fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:corpo}).then(()=>true).catch(()=>n>0?new Promise(r=>setTimeout(r,1500)).then(()=>tenta(n-1)):false);
+  // uma gravação de cada vez, na ordem em que a pessoa respondeu
+  fila=fila.then(()=>tenta(2));
+  return fila;
 }
+let fila=Promise.resolve(true);
 function sid(){const b=new Uint8Array(6);crypto.getRandomValues(b);return Array.from(b,x=>x.toString(16).padStart(2,'0')).join('')}
 function setProg(){ if(!A.papel){prog.hidden=true;return} prog.hidden=false; prog.textContent=`${Math.min(hist.length,total())} de ${total()}`; }
 
